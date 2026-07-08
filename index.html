@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaks — Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bloom-decor" aria-hidden="true">
+  <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.9">
+      <path d="M120 90c10-30 45-45 68-30 18 12 15 40-8 52-20 10-45 5-60-22z" fill="#E91E7B"/>
+      <path d="M110 95c-25-15-30-48-8-62 19-12 43 2 45 26 2 22-15 42-37 36z" fill="#F0429A"/>
+      <path d="M128 100c-5 30-35 50-60 40-20-8-22-36 2-52 22-15 50-12 58 12z" fill="#C0157A"/>
+      <path d="M132 85c22-8 48 6 50 30 2 20-20 34-40 24-18-9-27-35-10-54z" fill="#FF63A8"/>
+      <circle cx="123" cy="93" r="9" fill="#FFE8A3"/>
+    </g>
+    <path d="M40 200c15-25 35-10 40 5" stroke="#3F7D4F" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M25 190c8 4 10 14 4 20-8 8-20 2-20-8 0-8 8-14 16-12z" fill="#4C8F5C"/>
+    <path d="M210 170c-18 6-22 26-8 36" stroke="#3F7D4F" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M222 165c-7 5-8 15-1 20 9 6 20-2 18-12-2-9-10-13-17-8z" fill="#4C8F5C"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">🌺 Frontend · Beginner Challenge</p>
+      <h1>Streaks<span class="title-dot">.</span></h1>
+      <p class="sub">Add a habit, check it off each day, and watch your streak bloom. Everything is saved right in this browser.</p>
+    </div>
+    <div class="summary" id="summary">
+      <div class="summary-item">
+        <span class="summary-num" id="statHabits">0</span>
+        <span class="summary-label">Habits</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-num" id="statToday">0</span>
+        <span class="summary-label">Done today</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-num" id="statBest">0</span>
+        <span class="summary-label">Best streak</span>
+      </div>
+    </div>
+  </header>
+
+  <form id="addForm">
+    <input type="text" id="habitInput" placeholder="Add a habit, e.g. Read 10 pages" maxlength="60" autocomplete="off">
+    <div class="color-picker" id="colorPicker"></div>
+    <button type="submit">Add habit</button>
+  </form>
+
+  <div id="habitList"></div>
+
+  <div id="emptyState" class="empty-state">
+    <p class="empty-title">No habits yet</p>
+    <p class="empty-sub">Add your first one above to start building a streak.</p>
+  </div>
+</div>
+
+<template id="habitTemplate">
+  <div class="habit-card">
+    <div class="habit-top">
+      <div class="habit-name-row">
+        <span class="habit-dot"></span>
+        <h3 class="habit-name"></h3>
+      </div>
+      <div class="habit-actions">
+        <div class="streak-badge">
+          <span class="flame">🌸</span>
+          <span class="streak-count">0</span>
+          <span class="streak-label">day streak</span>
+        </div>
+        <button class="delete-btn" title="Delete habit">Delete</button>
+      </div>
+    </div>
+    <div class="habit-meta">
+      <span class="best-streak"></span>
+    </div>
+    <div class="calendar"></div>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
